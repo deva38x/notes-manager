@@ -11,7 +11,7 @@ function Register() {
 
   const registerUser = async () => { 
     try { 
-      await axios.post("http://notes-manager-xuo6.onrender.com/api/users/register", { name, email, password }); 
+      await axios.post("https://notes-manager-xuo6.onrender.com/api/users/register", { name, email, password }); 
       alert("Registration Successful"); 
       navigate("/"); 
     } catch (error) { 
