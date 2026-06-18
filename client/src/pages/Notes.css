@@ -1,0 +1,238 @@
+/* Scoped Container Wrapper */
+.container { 
+  max-width: 1200px; 
+  margin: 0 auto; 
+  padding: 40px 20px; 
+  
+} 
+
+/* 3D Floating Header */ 
+.title { 
+  text-align: center; 
+  font-size: 2.5rem; 
+  margin-bottom: 40px; 
+  text-shadow: 0 4px 6px rgba(15, 23, 42, 0.15), 0 1px 3px rgba(15, 23, 42, 0.1); 
+  transform: translateZ(30px); 
+} 
+
+/* Responsive Grid Layout */ 
+.mainLayout { 
+  display: grid; 
+  grid-template-columns: 350px 1fr; 
+  gap: 40px; 
+  align-items: start; 
+} 
+
+@media (max-width: 768px) { 
+  .mainLayout { 
+    grid-template-columns: 1fr; 
+  } 
+} 
+
+/* 3D Glass Form Card */ 
+.formCard3d { 
+  background: rgba(241, 116, 185, 0.878); 
+  backdrop-filter: blur(12px); 
+  border: 1px solid rgba(255, 255, 255, 0.6); 
+  border-radius: 16px; 
+  padding: 24px; 
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.6); 
+  transform-style: preserve-3d; 
+  transform: rotateX(5deg) rotateY(-5deg); 
+  transition: transform 0.3s ease, box-shadow 0.3s ease; 
+} 
+
+.formCard3d:hover { 
+  transform: rotateX(0deg) rotateY(0deg) translateZ(10px); 
+  box-shadow: 0 30px 50px rgba(15, 23, 42, 0.2); 
+} 
+
+.formCard3d h2 { 
+  margin-top: 0; 
+  font-size: 1.3rem; 
+  color: #1e40af; 
+} 
+
+/* Inputs & Select styling */ 
+.formCard3d input, 
+.formCard3d textarea, 
+.formCard3d select { 
+  width: 100%; 
+  padding: 12px; 
+  background: rgba(255, 255, 255, 0.75); 
+  border: 1px solid rgba(15, 23, 42, 0.2); 
+  border-radius: 8px; 
+  color: #0f172a; 
+  margin-bottom: 16px; 
+  box-sizing: border-box; 
+  font-size: 0.95rem; 
+  transition: border 0.3s, box-shadow 0.3s; 
+} 
+
+/* Select component dropdown fix */ 
+.formCard3d select option { 
+  background: #ffffff; 
+  color: #0f172a; 
+} 
+
+.formCard3d input:focus, 
+.formCard3d textarea:focus, 
+.formCard3d select:focus { 
+  outline: none; 
+  border-color: #2563eb; 
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.25); 
+} 
+
+.formCard3d textarea { 
+  height: 120px; 
+  resize: vertical; 
+} 
+
+/* Form Button Container Wrapper */ 
+.formButtons { 
+  display: flex; 
+  gap: 12px; 
+  margin-top: 8px; 
+} 
+
+/* 3D Notes Grid Structural Changes */ 
+.noteGrid { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 20px; 
+} 
+
+/* Dedicated Search Box Styling */ 
+.searchBox { 
+  width: 100%; 
+} 
+
+.searchBox input { 
+  width: 100%; 
+  padding: 14px 20px; 
+  background: rgba(255, 255, 255, 0.45); 
+  border: 1px solid rgba(255, 255, 255, 0.5); 
+  border-radius: 12px; 
+  color: #0f172a; 
+  font-size: 1rem; 
+  box-sizing: border-box; 
+  backdrop-filter: blur(8px); 
+  transition: border 0.3s, box-shadow 0.3s; 
+} 
+
+.searchBox input:focus { 
+  outline: none; 
+  border-color: #2563eb; 
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.2); 
+} 
+
+/* Grid layout for displaying cards underneath search */ 
+.notesList { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); 
+  gap: 24px; 
+} 
+
+/* Empty State Styling */ 
+.noNotes { 
+  grid-column: 1 / -1; 
+  text-align: center; 
+  color: #1e293b; 
+  font-size: 1.1rem; 
+  padding: 40px; 
+} 
+
+/* Tactile 3D Note Cards */ 
+.noteCard3d { 
+  background: rgba(255, 255, 255, 0.4); 
+  border: 1px solid rgba(255, 255, 255, 0.5); 
+  border-radius: 12px; 
+  padding: 20px; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: space-between; 
+  min-height: 200px; 
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08); 
+  transform-style: preserve-3d; 
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, background 0.4s; 
+} 
+
+.noteCard3d:hover { 
+  background: rgba(255, 255, 255, 0.6); 
+  transform: translateZ(20px) rotateX(4deg) rotateY(-4deg); 
+  box-shadow: 0 20px 35px rgba(15, 23, 42, 0.15), 0 0 15px rgba(37, 99, 235, 0.1); 
+} 
+
+.noteContent h3 { 
+  margin: 0 0 12px 0; 
+  color: #0f172a; 
+  font-size: 1.25rem; 
+  transform: translateZ(15px); 
+} 
+
+.noteContent p { 
+  margin: 0 0 8px 0; 
+  color: #1e293b; 
+  font-size: 0.95rem; 
+  line-height: 1.5; 
+  transform: translateZ(10px); 
+} 
+
+/* Note Specific Meta Classes */ 
+.noteCategory { 
+  font-size: 0.85rem; 
+  color: #1d4ed8; 
+  margin-top: 12px; 
+  font-weight: 600; 
+} 
+
+.noteDate { 
+  font-size: 0.8rem; 
+  color: #334155; 
+} 
+
+.noteActions { 
+  display: flex; 
+  gap: 10px; 
+  margin-top: 20px; 
+  transform: translateZ(25px); 
+} 
+
+/* Real 3D Pushable Buttons */ 
+.btn3d { 
+  position: relative; 
+  border: none; 
+  cursor: pointer !important; 
+  padding: 10px 16px; 
+  font-weight: 600; 
+  border-radius: 6px; 
+  font-size: 0.9rem; 
+  color: white; 
+  transition: filter 0.2s, transform 0.1s; 
+  transform-style: preserve-3d; 
+} 
+
+/* Button Variants with Shadows for Depth */ 
+.primary { 
+  background: #2563eb; 
+  flex: 1; 
+  box-shadow: 0 4px 0 #1d4ed8, 0 8px 12px rgba(15, 23, 42, 0.15); 
+} 
+
+.cancel { 
+  background: #64748b; 
+  flex: 1; 
+  box-shadow: 0 4px 0 #475569, 0 8px 12px rgba(15, 23, 42, 0.15); 
+} 
+
+.edit { 
+  background: #0ea5e9; 
+  box-shadow: 0 4px 0 #0369a1, 0 8px 12px rgba(15, 23, 42, 0.15); 
+  flex: 1; 
+} 
+
+.delete { 
+  background: #e11d48; 
+  box-shadow: 0 4px 0 #9f1239, 0 8px 12px rgba(15, 23, 42, 0.15); 
+  flex: 1; 
+}

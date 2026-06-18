@@ -1,0 +1,128 @@
+.registerPageWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background: radial-gradient(circle at 50% 50%, #42b9f5 0%, #2c1d11 100%);
+  color: #2225e2;
+  perspective: 1200px;
+}
+
+.registerCard3d {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 24px;
+  padding: 48px 40px;
+  box-sizing: border-box;
+  box-shadow: 0 30px 60px rgba(44, 29, 17, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  transform-style: preserve-3d;
+  transform: rotateX(4deg) rotateY(-4deg);
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+}
+
+.registerCard3d:hover {
+  transform: rotateX(0deg) rotateY(0deg) translateZ(15px);
+  box-shadow: 0 40px 80px rgba(44, 29, 17, 0.5);
+}
+
+.registerCard3d h2 {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 32px;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  transform: translateZ(25px);
+  color: #2c1d11;
+}
+
+.inputGroup {
+  margin-bottom: 24px;
+  transform: translateZ(15px);
+}
+
+.inputGroup label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #5d4037;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.registerCard3d input[type="text"],
+.registerCard3d input[type="email"],
+.registerCard3d input[type="password"] {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(93, 64, 55, 0.25);
+  border-radius: 12px;
+  color: #2c1d11;
+  box-sizing: border-box;
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+.registerCard3d input[type="text"]:focus,
+.registerCard3d input[type="email"]:focus,
+.registerCard3d input[type="password"]:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #8d6e63;
+  box-shadow: 0 0 0 4px rgba(141, 110, 99, 0.15);
+}
+
+.btnRegister3d {
+  position: relative;
+  border: none;
+  cursor: pointer !important;
+  font-weight: 600;
+  color: #f5f0ea;
+  transition: filter 0.2s, transform 0.1s, box-shadow 0.1s;
+  transform-style: preserve-3d;
+  width: 100%;
+  padding: 14px 24px;
+  font-size: 1rem;
+  border-radius: 12px;
+  background: #5d4037;
+  box-shadow: 0 4px 0 #3e2723, 0 12px 20px rgba(44, 29, 17, 0.3);
+  transform: translateZ(20px);
+}
+
+.btnRegister3d:active {
+  transform: translateY(4px) translateZ(20px);
+  box-shadow: 0 0px 0 transparent, 0 4px 10px rgba(44, 29, 17, 0.1);
+}
+
+.registerFooter {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 0.9rem;
+  color: #6d4c41;
+  transform: translateZ(10px);
+}
+
+.registerFooter button {
+  color: #3e2723;
+  font-weight: 700;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.registerFooter button:hover {
+  text-decoration: underline;
+}
