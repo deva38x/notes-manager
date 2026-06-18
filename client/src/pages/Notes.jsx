@@ -19,7 +19,7 @@ function Notes() {
   const fetchNotes = async () => { 
     try { 
       const token = localStorage.getItem("token"); 
-      const res = await axios.get("http://localhost:5000/api/notes", { 
+      const res = await axios.get("http://notes-manager-xuo6.onrender.com/api/notes", { 
         headers: { authorization: token }, 
       }); 
       setNotes(res.data); 
@@ -42,7 +42,7 @@ function Notes() {
     try { 
       const token = localStorage.getItem("token"); 
       await axios.post( 
-        "http://localhost:5000/api/notes", 
+        "http://notes-manager-xuo6.onrender.com/api/notes", 
         { title, content, category }, 
         { headers: { authorization: token } } 
       ); 
@@ -60,7 +60,7 @@ function Notes() {
     if (!confirmDelete) return; 
     try { 
       const token = localStorage.getItem("token"); 
-      await axios.delete(`http://localhost:5000/api/notes/${id}`, { 
+      await axios.delete(`http://notes-manager-xuo6.onrender.com/api/notes/${id}`, { 
         headers: { authorization: token } 
       }); 
       fetchNotes(); 
@@ -95,7 +95,7 @@ function Notes() {
   const updateNote = async (id) => { 
     try { 
       const token = localStorage.getItem("token"); 
-      await axios.put(`http://localhost:5000/api/notes/${id}`, { title, content, category }, { 
+      await axios.put(`http://notes-manager-xuo6.onrender.com/api/notes/${id}`, { title, content, category }, { 
         headers: { authorization: token } 
       }); 
       fetchNotes(); 
